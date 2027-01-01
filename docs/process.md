@@ -18,6 +18,7 @@ Each role is a node, the issue's label is the state, and the result chooses the 
 backlog -> PM -> groomed -> Engineer -> qa -> QA
 QA: PASS -> merge check -> merged and closed
 QA: FAIL -> groomed (third FAIL -> blocked)
+merge check fails -> groomed, qa or blocked, see below
 any node, when only Ilyas can decide -> blocked
 ```
 
@@ -28,7 +29,7 @@ An open issue has exactly one of these labels.
 | Label | Meaning | Who moves it on |
 | --- | --- | --- |
 | `backlog` | A title and a goal | PM, to `groomed` |
-| `groomed` | Ready to build, or sent back by QA | Engineer, to `qa` |
+| `groomed` | Ready to build, or sent back by QA or the merge check | Engineer, to `qa` |
 | `qa` | Built, waiting for a verdict or for the merge | QA, back to `groomed` after a FAIL. Orchestrator merges and closes after a PASS |
 | `blocked` | A question or a protected change that only Ilyas can settle | Ilyas |
 
@@ -53,6 +54,15 @@ Protected changes are merged by Ilyas only:
 - these rules: `AGENTS.md`, `docs/process.md` and `docs/team/`
 
 Until CI exists, Ilyas merges everything.
+
+### When the merge check fails
+
+| Reason | Next step |
+| --- | --- |
+| CI is still running | Wait, then check again |
+| No QA PASS on the latest commit | Keep `qa`, and QA checks the new commit |
+| A conflict, or a CI check that failed | Comment what failed, and change the label to `groomed`. The third time on the same issue, change it to `blocked` |
+| A protected change, no CI yet, or information that can't be read | Comment what Ilyas has to look at, and change the label to `blocked` |
 
 ## Rules for every role
 
