@@ -23,6 +23,7 @@ TypeScript, Next.js, NestJS, PostgreSQL with Prisma, Redis with BullMQ, OpenTele
 - [plan.md](plan.md): mission, MVP scope, rules and roadmap
 - [docs/stack.md](docs/stack.md): what is used and why
 - [docs/architecture.md](docs/architecture.md): how the parts work together
+- [docs/process.md](docs/process.md): how a task goes from an idea to `main`, and the role of each AI agent
 
 Work is tracked in the repo's issues.
 
