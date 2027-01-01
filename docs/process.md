@@ -7,7 +7,19 @@ How a task goes from an idea to `main`. GitHub issues are the only backlog.
 - **PM** - grooms a task before anyone implements it, follows [team/pm.md](team/pm.md)
 - **Engineer** - implements one groomed task, follows [team/software-engineer.md](team/software-engineer.md)
 - **QA** - checks the result against the acceptance criteria, follows [team/qa-engineer.md](team/qa-engineer.md)
-- **Ilyas** - answers blocked questions, reviews, merges and closes
+- **Orchestrator** - starts the next role, merges and closes when the merge check passes, follows [team/orchestrator.md](team/orchestrator.md)
+- **Ilyas** - answers blocked questions and merges protected changes
+
+## The graph
+
+Each role is a node, the issue's label is the state, and the result chooses the next step. The state lives in GitHub, so any node can stop and start again without losing anything.
+
+```text
+backlog -> PM -> groomed -> Engineer -> qa -> QA
+QA: PASS -> merge check -> merged and closed
+QA: FAIL -> groomed (third FAIL -> blocked)
+any node, when only Ilyas can decide -> blocked
+```
 
 ## States
 
@@ -17,10 +29,30 @@ An open issue has exactly one of these labels.
 | --- | --- | --- |
 | `backlog` | A title and a goal | PM, to `groomed` |
 | `groomed` | Ready to build, or sent back by QA | Engineer, to `qa` |
-| `qa` | Built, waiting for a verdict or for the merge | QA, back to `groomed` after a FAIL. Ilyas merges and closes after a PASS |
-| `blocked` | A question only Ilyas can answer | Ilyas |
+| `qa` | Built, waiting for a verdict or for the merge | QA, back to `groomed` after a FAIL. Orchestrator merges and closes after a PASS |
+| `blocked` | A question or a protected change that only Ilyas can settle | Ilyas |
 
 A milestone is a step of the roadmap in [plan.md](../plan.md). Only Ilyas puts an issue in a milestone. New issues filed by agents have none, so they can't make a running loop longer.
+
+## Merge check
+
+The orchestrator merges only when every line is true:
+
+1. The issue has the label `qa`, and its pull request targets `main` without conflicts.
+2. Every CI check passed on the pull request's latest commit. No checks at all counts as a failure.
+3. The newest QA comment starts with `## QA: PASS` and names that same commit. A new commit needs a new verdict.
+4. The pull request contains no protected change.
+
+Protected changes are merged by Ilyas only:
+
+- deployment, CI and Docker files
+- secrets and environment variables
+- anything that spends money
+- database migrations
+- design: `docs/design-system.md` and the identity
+- these rules: `AGENTS.md`, `docs/process.md` and `docs/team/`
+
+Until CI exists, Ilyas merges everything.
 
 ## Rules for every role
 

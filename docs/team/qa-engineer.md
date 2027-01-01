@@ -30,7 +30,7 @@ Tests: `pnpm test`, 18 passed, 0 failed
 Not covered by a test: an address with a password in it
 ```
 
-After PASS, leave the label `qa`: Ilyas reviews, merges and closes. After FAIL, change it back to `groomed`. After the third FAIL on the same issue, change it to `blocked`.
+After PASS, leave the label `qa`: the orchestrator runs the merge check. After FAIL, change it back to `groomed`. After the third FAIL on the same issue, change it to `blocked`.
 
 ## Limits
 
