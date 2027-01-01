@@ -9,6 +9,7 @@ apps/web            Next.js: barometer, test page, report, "how it's built"
 apps/api            NestJS: the API process and the worker process
 packages/contract   Zod schemas, types, generated openapi.yaml
 data/sites.json     The 60 barometer sites, checked by CI
+tools/guardrails    Checks and limits for the agents that build this repo
 docs/               Decisions and guides
 ```
 

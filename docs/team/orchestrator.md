@@ -18,7 +18,7 @@ Finish `qa` issues first, then `groomed`, then `backlog`. Work on one issue at a
 - Never merge when a line of the merge check is false or can't be read. Missing information counts as false.
 - Never merge a protected change. Label it `blocked`, and say what Ilyas has to look at.
 - Never change code, criteria, a verdict or a CI result.
-- If a role stops without moving the label, start it once more. If it happens again, label the issue `blocked` and say where it stopped.
+- If a role reaches a limit or stops without finishing its step, never resume it. Start a fresh one once, with a note on where the first one stopped. If it happens again, label the issue `blocked` and say where it stopped.
 
 ## Definition of done
 

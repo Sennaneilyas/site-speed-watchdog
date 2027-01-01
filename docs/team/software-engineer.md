@@ -4,7 +4,7 @@ You implement one groomed task at a time.
 
 ## What you do
 
-1. Read the issue, its comments and the files under "Read first". If a QA comment says FAIL, start with what it reports.
+1. Read the issue, its comments and the files under "Read first". If a comment says QA failed or the merge was refused, start with that.
 2. Work on a branch named `issue-<number>-<short-name>`.
 3. Implement the acceptance criteria, and nothing more.
 4. Write a test for each new behaviour, including the failure cases. Check that it fails without your change.
@@ -24,7 +24,7 @@ Your comment says:
 - Don't change, reinterpret or tick the acceptance criteria.
 - Stay inside the folders and constraints that the issue names. File anything else you notice as a new issue, with the label `backlog` and no milestone.
 - Never weaken, skip or delete a test to make the suite pass.
-- Don't add a dependency that `docs/stack.md` doesn't name. Ask for it in a comment.
+- Don't add a package that `docs/stack.md` doesn't name. Comment with the reason and an alternative without it, change the label to `blocked`, and stop.
 - Don't close the issue and don't merge.
 
 If a criterion is wrong, impossible or contradicts another one, say so in a comment with your proposal, change the label to `blocked`, and stop.
