@@ -1,0 +1,96 @@
+name: site-speed-watchdog
+
+x-api: &api
+  build:
+    context: .
+    target: api
+  image: site-speed-watchdog-api
+  environment:
+    DATABASE_URL: postgresql://${POSTGRES_USER:-watchdog}:${POSTGRES_PASSWORD:-local-only}@postgres:5432/${POSTGRES_DB:-watchdog}
+    REDIS_URL: redis://redis:6379
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://grafana:4318
+  depends_on:
+    redis:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+# Every port is open on this machine only. Change them in .env.
+services:
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+
+  api:
+    <<: *api
+    ports:
+      - "127.0.0.1:${API_PORT:-3001}:3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      start_period: 60s
+      start_interval: 2s
+      interval: 30s
+      timeout: 5s
+
+  worker:
+    <<: *api
+    command:
+      [
+        "node",
+        "--disable-warning=DEP0205",
+        "--import",
+        "./dist/instrumentation.js",
+        "dist/worker.js",
+      ]
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-watchdog}:${POSTGRES_PASSWORD:-local-only}@postgres:5432/${POSTGRES_DB:-watchdog}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-watchdog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      POSTGRES_DB: ${POSTGRES_DB:-watchdog}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8.12.2-alpine
+    # BullMQ needs "noeviction", or Redis could drop jobs when memory is full
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6381}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  grafana:
+    image: grafana/otel-lgtm:0.44.0
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3002}:3000"
+      - "127.0.0.1:${OTLP_GRPC_PORT:-4317}:4317"
+      - "127.0.0.1:${OTLP_HTTP_PORT:-4318}:4318"
+
+volumes:
+  postgres-data:
