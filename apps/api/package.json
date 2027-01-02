@@ -1,0 +1,62 @@
+{
+  "name": "@watchdog/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "pnpm run build && pnpm run \"/^dev:.+/\"",
+    "dev:build": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "dev:api": "node --watch --env-file-if-exists=../../.env --disable-warning=DEP0205 --import ./dist/instrumentation.js dist/main.js",
+    "dev:worker": "node --watch --env-file-if-exists=../../.env --disable-warning=DEP0205 --import ./dist/instrumentation.js dist/worker.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:emit": "prisma contract emit",
+    "db:plan": "prisma migration plan",
+    "db:migrate": "prisma db migrate"
+  },
+  "dependencies": {
+    "@nestjs/bullmq": "12.1.0",
+    "@nestjs/common": "12.8.0",
+    "@nestjs/core": "12.8.0",
+    "@nestjs/platform-express": "12.8.0",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/instrumentation": "0.303.0",
+    "@opentelemetry/instrumentation-express": "0.75.0",
+    "@opentelemetry/instrumentation-http": "0.303.0",
+    "@opentelemetry/instrumentation-ioredis": "0.75.0",
+    "@opentelemetry/instrumentation-pg": "0.80.0",
+    "@opentelemetry/sdk-node": "0.303.0",
+    "@prisma/orm-family-sql": "8.0.1",
+    "@prisma/orm-framework": "8.0.1",
+    "@prisma/orm-postgres": "8.0.1",
+    "@prisma/orm-target-postgres": "8.0.1",
+    "@prisma/orm-toolchain": "8.0.1",
+    "@types/pg": "8.23.1",
+    "@watchdog/contract": "workspace:*",
+    "bullmq": "6.9.13",
+    "bullmq-otel": "2.0.4",
+    "ioredis": "6.2.0",
+    "nestjs-pino": "5.3.2",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "temporal-polyfill": "1.0.9",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.8.0",
+    "@types/express": "5.0.6",
+    "@types/node": "catalog:",
+    "@types/supertest": "7.2.1",
+    "prisma": "catalog:",
+    "supertest": "7.3.2",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
