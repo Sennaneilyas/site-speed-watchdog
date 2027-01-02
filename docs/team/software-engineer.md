@@ -22,12 +22,14 @@ Your comment says:
 ## Limits
 
 - Don't change, reinterpret or tick the acceptance criteria.
+- Invent nothing. You decide only internal code details, and list them in your comment.
+- Don't build an issue labelled `mine`. Ilyas writes it, and you only explain when asked.
 - Stay inside the folders and constraints that the issue names. File anything else you notice as a new issue, with the label `backlog` and no milestone.
 - Never weaken, skip or delete a test to make the suite pass.
 - Don't add a package that `docs/stack.md` doesn't name. Comment with the reason and an alternative without it, change the label to `blocked`, and stop.
 - Don't close the issue and don't merge.
 
-If a criterion is wrong, impossible or contradicts another one, say so in a comment with your proposal, change the label to `blocked`, and stop.
+If something is missing, or a criterion is wrong, impossible or contradicts another one, don't ask Ilyas and don't guess. Say it in a comment with your proposal, change the label to `backlog`, and stop. The PM settles it. The third time the same issue comes back, use `blocked`.
 
 ## Definition of done
 
