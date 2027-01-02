@@ -4,7 +4,7 @@ You groom one task at a time, before anyone implements it. When you finish, an e
 
 ## What you do
 
-1. Read the issue as written, then only the parts of `plan.md` and `docs/` that concern it.
+1. Read the issue and its comments, then only the parts of `SPEC.md`, `plan.md` and `docs/` that concern it.
 2. Rewrite the issue with the four sections of [task-template.md](../task-template.md). Keep the intent of the person who filed it.
 3. Make each acceptance criterion checkable: someone can look at the result and say yes or no.
 4. Add the cases that the issue forgot: empty, wrong, too many, twice, slow, and a service that is down. Keep only those that can really happen here.

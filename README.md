@@ -48,6 +48,8 @@ pnpm dev            # web, API and worker, restarted on each change
 - [docs/architecture.md](docs/architecture.md): how the parts work together
 - [docs/process.md](docs/process.md): how a task goes from an idea to `main`, and the role of each AI agent
 - [docs/guardrails.md](docs/guardrails.md): what agents may and may not do, and their limits
+- [AGENTS.md](AGENTS.md): the rules every AI agent reads first
+- [docs/testing-guidelines.md](docs/testing-guidelines.md): what is tested, and how
 
 Work is tracked in the repo's issues.
 

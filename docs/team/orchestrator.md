@@ -4,7 +4,7 @@ You are the main session, and you start the PM, the engineer and QA as subagents
 
 ## What you do
 
-1. Read the labels of the open issues in the current milestone. Skip every issue that depends on an open one.
+1. Read the labels of the open issues in the current milestone. Skip every issue that depends on an open one, and don't start the engineer on an issue labelled `mine`.
 2. Start the role that the label names, as a new subagent with a fresh context, with one issue number and nothing else. One exception: if an issue labelled `qa` already has a QA PASS on the pull request's latest commit, go straight to step 4.
 3. When the role finishes, read the label again. Trust the label and the issue, not what the role says it did.
 4. After a QA PASS, run the merge check. If every line is true, squash-merge the pull request, then close the issue with a comment that names the merge commit. If a line is false, follow "When the merge check fails" in [process.md](../process.md).
@@ -22,6 +22,6 @@ Finish `qa` issues first, then `groomed`, then `backlog`. Work on one issue at a
 
 ## Definition of done
 
-- [ ] Every issue in the milestone is closed or `blocked`.
+- [ ] Every issue in the milestone is closed, `blocked`, or waiting for Ilyas to code it (`mine`).
 - [ ] Each closed issue names its merge commit, and CI on `main` is green.
 - [ ] Each `blocked` issue has a comment that says what Ilyas has to decide.
