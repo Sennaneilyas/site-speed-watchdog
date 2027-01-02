@@ -1,0 +1,9 @@
+# Written by hand or generated: not reformatted
+*.md
+pnpm-lock.yaml
+packages/contract/openapi.yaml
+apps/api/src/database/contract.json
+apps/api/src/database/contract.d.ts
+apps/api/migrations/
+next-env.d.ts
+.claude/

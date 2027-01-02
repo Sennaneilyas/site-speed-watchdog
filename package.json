@@ -1,0 +1,34 @@
+{
+  "name": "site-speed-watchdog",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "dev": "pnpm build:contract && pnpm --parallel --filter \"./apps/*\" run dev",
+    "dev:services": "docker compose up --detach --wait postgres redis grafana",
+    "dev:services:stop": "docker compose stop postgres redis grafana",
+    "build:contract": "pnpm --filter @watchdog/contract run build",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm build:contract && pnpm -r run typecheck",
+    "lint": "pnpm build:contract && eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write .",
+    "test": "pnpm build:contract && pnpm -r run test",
+    "test:e2e": "pnpm build:contract && pnpm --filter @watchdog/web run test:e2e",
+    "openapi:generate": "pnpm build:contract && pnpm --filter @watchdog/contract run openapi:generate",
+    "openapi:check": "pnpm build:contract && pnpm --filter @watchdog/contract run openapi:check",
+    "db:migrate": "pnpm --filter @watchdog/api run db:migrate"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "10.3.0",
+    "prettier": "3.10.3",
+    "prisma": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "8.79.0"
+  }
+}
