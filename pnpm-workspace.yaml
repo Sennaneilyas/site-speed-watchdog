@@ -1,0 +1,27 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One version of the tools that every package shares
+catalog:
+  "@types/node": 26.6.12
+  prisma: 8.0.2
+  typescript: 6.0.3
+  vitest: 5.1.2
+  zod: 4.6.7
+
+saveExact: true
+
+# Install scripts are refused unless they are listed as true here
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  esbuild: false
+  msgpackr-extract: false
+  protobufjs: false
+
+permissions:
+  "@prisma/orm-postgres":
+    skills: false
+  prisma:
+    skills: false

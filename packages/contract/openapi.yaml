@@ -1,0 +1,54 @@
+# Generated from the Zod schemas by "pnpm openapi:generate". Do not edit.
+openapi: 3.1.1
+info:
+  title: Site speed watchdog API
+  version: 0.0.0
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check the API and what it depends on
+      responses:
+        "200":
+          description: Everything is reachable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: At least one dependency is down
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+components:
+  schemas:
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - error
+        checks:
+          type: object
+          properties:
+            postgres:
+              type: string
+              enum:
+                - up
+                - down
+            redis:
+              type: string
+              enum:
+                - up
+                - down
+          required:
+            - postgres
+            - redis
+          additionalProperties: false
+      required:
+        - status
+        - checks
+      additionalProperties: false
